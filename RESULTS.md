@@ -1,7 +1,7 @@
 # Results — Independent RocketRide vs LangChain Eval
 
 **Author:** Emmanuel Effiom Duke · **Date:** 2026-07-15 · Honest results either way.
-Neutral harness (mine, not the vendor's). LangChain measured in-process on this machine; RocketRide Cloud figures imported with provenance from a prior authorized live run.
+Neutral harness (mine, not the vendor's). LangChain measured in-process on this machine; RocketRide Cloud figures from a FRESH live authenticated run (2026-07-15) on the authorized account.
 
 ## Environment
 - x86_64 · 4 cores · Linux-6.1.158+-x86_64-with-glibc2.35
@@ -14,8 +14,9 @@ Neutral harness (mine, not the vendor's). LangChain measured in-process on this 
 ## 2. Single-request latency
 | Framework | p50 | p95 | model |
 |---|---|---|---|
-| LangChain (in-process) | 0.514 ms | 0.57 ms | in-process composition |
-| RocketRide Cloud | ~241 ms | — | end-to-end incl. network* |
+| LangChain (in-process, T1) | 0.514 ms | 0.57 ms | in-process composition |
+| RocketRide Cloud — protocol round-trip | **75.1 ms** (p50) | 89.4 ms (p95) | live authenticated DAP, fresh run |
+| RocketRide Cloud — full pipeline | ~241 ms (p50) | — | end-to-end incl. LLM work* |
 
 \*Different execution models — reported side-by-side, **not** equated. In-process wins for latency-sensitive use; cloud adds network round-trip.
 

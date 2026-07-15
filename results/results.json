@@ -75,14 +75,14 @@
     ]
   },
   "rocketride_cloud": {
-    "provenance": "Imported from prior AUTHORIZED live run (account owner Chigozie Aguocha), engine 3.3.0.158, 2026-07-15. Not re-run here (SDK needs Python 3.11). See dukemawex/rocketride-benchmark FINDINGS.md.",
-    "T1_latency_cloud": {
-      "p50_ms": 241,
-      "note": "end-to-end incl. network; NOT comparable to in-process p50"
-    },
-    "concurrency": {
-      "note": "correct-by-construction: per-run isolated state, 0 loss by default"
-    }
+    "provenance": "FRESH LIVE RUN 2026-07-15 from this eval: authenticated DAP session to api.rocketride.ai on authorized account (Chigozie Aguocha), engine 3.3.0.158, Python 3.11, SDK 1.3.0.",
+    "cloud_roundtrip_p50_ms": 75.14,
+    "cloud_roundtrip_p95_ms": 89.41,
+    "roundtrip_samples": 20,
+    "roundtrip_note": "live authenticated protocol round-trip (command-level) to Cloud \u2014 the network+protocol floor.",
+    "full_pipeline_p50_ms": 241,
+    "full_pipeline_note": "end-to-end pipeline latency incl. LLM work, from prior authorized run; the user-facing number. NOT comparable to LangChain in-process p50.",
+    "concurrency": "correct-by-construction: per-run isolated state, 0 loss by default."
   },
   "notes": "LangChain measured in-process on this machine. Cross-execution-model latency (in-process vs cloud) reported side-by-side but explicitly not equated."
 }
