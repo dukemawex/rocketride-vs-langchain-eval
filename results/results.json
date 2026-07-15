@@ -1,0 +1,88 @@
+{
+  "env": {
+    "cpu": "x86_64",
+    "cores": 4,
+    "os": "Linux-6.1.158+-x86_64-with-glibc2.35",
+    "python": "3.10.12",
+    "langchain_core": "1.4.9"
+  },
+  "langchain": {
+    "T1_latency": {
+      "p50_ms": 0.514,
+      "p95_ms": 0.57
+    },
+    "code_volume_all_tasks": {
+      "lines": 29,
+      "chars": 1706
+    },
+    "T3_fanout": {
+      "k": 8,
+      "avg_ms": 3.864
+    },
+    "T4_concurrency_default": [
+      {
+        "errors": 5,
+        "persisted": 11,
+        "expected": 16
+      },
+      {
+        "errors": 8,
+        "persisted": 10,
+        "expected": 16
+      },
+      {
+        "errors": 5,
+        "persisted": 13,
+        "expected": 16
+      },
+      {
+        "errors": 6,
+        "persisted": 11,
+        "expected": 16
+      },
+      {
+        "errors": 3,
+        "persisted": 13,
+        "expected": 16
+      }
+    ],
+    "T4_concurrency_corrected": [
+      {
+        "errors": 0,
+        "persisted": 16,
+        "expected": 16
+      },
+      {
+        "errors": 0,
+        "persisted": 16,
+        "expected": 16
+      },
+      {
+        "errors": 0,
+        "persisted": 16,
+        "expected": 16
+      },
+      {
+        "errors": 0,
+        "persisted": 16,
+        "expected": 16
+      },
+      {
+        "errors": 0,
+        "persisted": 16,
+        "expected": 16
+      }
+    ]
+  },
+  "rocketride_cloud": {
+    "provenance": "Imported from prior AUTHORIZED live run (account owner Chigozie Aguocha), engine 3.3.0.158, 2026-07-15. Not re-run here (SDK needs Python 3.11). See dukemawex/rocketride-benchmark FINDINGS.md.",
+    "T1_latency_cloud": {
+      "p50_ms": 241,
+      "note": "end-to-end incl. network; NOT comparable to in-process p50"
+    },
+    "concurrency": {
+      "note": "correct-by-construction: per-run isolated state, 0 loss by default"
+    }
+  },
+  "notes": "LangChain measured in-process on this machine. Cross-execution-model latency (in-process vs cloud) reported side-by-side but explicitly not equated."
+}
